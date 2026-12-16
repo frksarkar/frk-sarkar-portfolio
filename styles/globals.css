@@ -1,6 +1,15 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@plugin "tailwind-scrollbar";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@config "../tailwind.config.js";
+
+/* spin-slow animation (defined in tailwind.config.js) references the `spin` keyframes */
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
 
 .translate-z-0 {
 	transform: translateZ(0px);
@@ -19,7 +28,7 @@
 
 @layer base {
 	body {
-		@apply bg-lightPrimary text-slate-800 dark:bg-secondary dark:text-white transition-colors duration-300 overflow-x-hidden leading-relaxed;
+		@apply bg-lightPrimary text-slate-800 dark:bg-secondary dark:text-white transition-colors duration-300 overflow-x-clip leading-relaxed;
 	}
 	.page {
 		@apply w-full min-h-screen flex flex-col;

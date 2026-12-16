@@ -2,17 +2,12 @@
 
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useMounted } from '../lib/useMounted';
 import { motion } from 'framer-motion';
 
 const Avatar = () => {
-	const [mounted, setMounted] = useState(false);
+	const mounted = useMounted();
 	const { resolvedTheme } = useTheme();
-
-	// useEffect only runs on the client, so now we can safely show the UI
-	useEffect(() => {
-		setMounted(true);
-	}, []);
 
 	if (!mounted) {
 		// Return a transparent placeholder of the same size during SSR to prevent layout shift
@@ -42,7 +37,7 @@ const Avatar = () => {
 		>
 			<Image
 				src={imgSrc}
-				alt="avatar"
+				alt="Omar Faruk Sarkar, Full-Stack Engineer"
 				width={737}
 				height={678}
 				priority={true}

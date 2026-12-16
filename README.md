@@ -1,6 +1,6 @@
-# 🚀 Omar Faruk Sarkar | Full-Stack Developer Portfolio
+# 🚀 Omar Faruk Sarkar | Full-Stack Engineer Portfolio
 
-Welcome to the repository of my personal portfolio website! This project is a modern, interactive, and highly responsive web application designed to showcase my skills, experience, and the latest projects I've built as a Full-Stack Developer.
+Welcome to the repository of my personal portfolio website! This project is a modern, interactive, and highly responsive web application designed to showcase my skills, experience, and the latest projects I've built as a Full-Stack Engineer.
 
 ### Live Previews
 <p align="center">
@@ -83,12 +83,25 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ---
 
 ## 👨‍💻 About Me
-I am Omar Faruk Sarkar, a passionate Full-Stack Developer dedicated to building modern, responsive, and robust web applications. I love solving complex problems, writing clean code, and working on impactful products using cutting-edge technologies.
+I am Omar Faruk Sarkar, a passionate Full-Stack Engineer dedicated to building modern, responsive, and robust web applications. I love solving complex problems, writing clean code, and working on impactful products using cutting-edge technologies.
 
 ### Connect with me:
+- **Facebook:** [@frksarkar](https://www.facebook.com/frksarkar)
+- **LinkedIn:** [frk-sarkar](https://www.linkedin.com/in/frk-sarkar/)
+- **X (Twitter):** [@frk_sarkar](https://x.com/frk_sarkar)
 - **Github:** [@frksarkar](https://github.com/frksarkar)
 - **Email:** [frksarkar1@gmail.com](mailto:frksarkar1@gmail.com)
-<!-- Feel free to add your LinkedIn or Twitter links here -->
+
+---
+
+## 🔍 SEO & Social Sharing
+The site is fully SEO-ready out of the box:
+- **Per-page metadata** — unique title & description for every route, configured centrally in [`lib/seo.ts`](./lib/seo.ts) and rendered by [`components/Seo.tsx`](./components/Seo.tsx).
+- **Canonical URLs, robots directives & Open Graph / Twitter Cards** with a branded share image (`public/og-image.jpg`, 1200×630).
+- **Structured data (JSON-LD)** — `Person`, `WebSite`, `WebPage` and `BreadcrumbList` schema describing Omar Faruk Sarkar, Full-Stack Engineer.
+- **Dynamic `sitemap.xml` & `robots.txt`** generated at `/sitemap.xml` and `/robots.txt` (`pages/sitemap.xml.tsx`, `pages/robots.txt.tsx`).
+- **PWA manifest** (`public/manifest.webmanifest`) with 192/512 icons and an Apple touch icon, plus semantic HTML (`lang="en"`, one `<h1>` per page, descriptive alt text).
+- **Custom domain?** Set `NEXT_PUBLIC_SITE_URL=https://your-domain.com` — canonical URLs, OG tags, JSON-LD, the sitemap and robots.txt all follow automatically.
 
 ---
 

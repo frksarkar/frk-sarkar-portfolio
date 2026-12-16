@@ -1,93 +1,49 @@
 import { motion, Variants } from 'framer-motion';
 
+/**
+ * Liquid page transition — layered circles expand from the clicked nav
+ * icon (origin set via --click-x / --click-y in Nav) to cover the screen,
+ * then shrink away to reveal the next page.
+ */
 const Transition = () => {
-	// Mobile: Expanding Circular Ripple
-	const getMobileVariants = (delayAnimate: number, delayExit: number): Variants => ({
+	const origin = 'var(--click-x, 50%) var(--click-y, 50%)';
+
+	const makeVariants = (delayAnimate: number, delayExit: number): Variants => ({
 		initial: {
-			clipPath: 'circle(150vh at var(--click-x, 50%) 100%)',
+			clipPath: `circle(200% at ${origin})`,
 		},
 		animate: {
-			clipPath: 'circle(0% at var(--click-x, 50%) 100%)',
-			transition: { delay: delayAnimate, duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+			clipPath: `circle(0% at ${origin})`,
+			transition: { delay: delayAnimate, duration: 0.7, ease: [0.76, 0, 0.24, 1] },
 		},
 		exit: {
-			clipPath: ['circle(0% at var(--click-x, 50%) 100%)', 'circle(150vh at var(--click-x, 50%) 100%)'],
-			transition: { delay: delayExit, duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+			clipPath: [`circle(0% at ${origin})`, `circle(200% at ${origin})`],
+			transition: { delay: delayExit, duration: 0.7, ease: [0.76, 0, 0.24, 1] },
 		},
 	});
 
-	// Desktop: Left-to-Right Wipe
-	const transitionVariantsDesktop = {
-		initial: {
-			x: '100%',
-			width: '100%',
+	// z-index stays below header/nav (z-50) so the liquid navbar
+	// indicator morph remains visible while the page liquid-wipes
+	const layers = [
+		{
+			className: 'z-[40] bg-[#7dd3fc]/75 dark:bg-[#f87171]/75',
+			variants: makeVariants(0, 0.3),
 		},
-		animate: {
-			x: '0%',
-			width: '0%',
+		{
+			className: 'z-[39] bg-[#bae6fd]/60 dark:bg-[#991b1b]/60',
+			variants: makeVariants(0.15, 0.15),
 		},
-		exit: {
-			x: ['0%', '100%'],
-			width: ['0%', '100%'],
+		{
+			className: 'z-[38] bg-white dark:bg-[#131424]',
+			variants: makeVariants(0.3, 0),
 		},
-	};
+	];
 
 	return (
 		<>
-			{/* Desktop Transitions (hidden on mobile) */}
-			<motion.div
-				className="hidden md:block fixed top-0 bottom-0 right-full w-screen h-screen z-[100] bg-slate-200 dark:bg-[#2e2257]"
-				variants={transitionVariantsDesktop}
-				initial="initial"
-				animate="animate"
-				exit="exit"
-				transition={{ delay: 0.2, duration: 0.4, ease: 'easeInOut' }}
-				aria-hidden={true}
-			/>
-			<motion.div
-				className="hidden md:block fixed top-0 bottom-0 right-full w-screen h-screen z-[90] bg-slate-300 dark:bg-[#3b2d71]"
-				variants={transitionVariantsDesktop}
-				initial="initial"
-				animate="animate"
-				exit="exit"
-				transition={{ delay: 0.4, duration: 0.4, ease: 'easeInOut' }}
-				aria-hidden={true}
-			/>
-			<motion.div
-				className="hidden md:block fixed top-0 bottom-0 right-full w-screen h-screen z-[80] bg-white dark:bg-[#4b3792]"
-				variants={transitionVariantsDesktop}
-				initial="initial"
-				animate="animate"
-				exit="exit"
-				transition={{ delay: 0.6, duration: 0.4, ease: 'easeInOut' }}
-				aria-hidden={true}
-			/>
-
-			{/* Mobile Transitions (hidden on desktop) */}
-			<motion.div
-				className="md:hidden fixed top-0 bottom-0 left-0 w-screen h-screen z-[100] bg-slate-200 dark:bg-[#2e2257]"
-				variants={getMobileVariants(0, 0.4)}
-				initial="initial"
-				animate="animate"
-				exit="exit"
-				aria-hidden={true}
-			/>
-			<motion.div
-				className="md:hidden fixed top-0 bottom-0 left-0 w-screen h-screen z-[90] bg-slate-300 dark:bg-[#3b2d71]"
-				variants={getMobileVariants(0.2, 0.2)}
-				initial="initial"
-				animate="animate"
-				exit="exit"
-				aria-hidden={true}
-			/>
-			<motion.div
-				className="md:hidden fixed top-0 bottom-0 left-0 w-screen h-screen z-[80] bg-white dark:bg-[#4b3792]"
-				variants={getMobileVariants(0.4, 0)}
-				initial="initial"
-				animate="animate"
-				exit="exit"
-				aria-hidden={true}
-			/>
+			{layers.map((layer) => (
+				<motion.div key={layer.className} className={`fixed inset-0 h-screen w-screen ${layer.className}`} variants={layer.variants} initial="initial" animate="animate" exit="exit" aria-hidden={true} />
+			))}
 		</>
 	);
 };

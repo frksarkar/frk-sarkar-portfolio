@@ -46,5 +46,6 @@ module.exports = {
 		},
 	},
 
-	plugins: [require('tailwind-scrollbar')],
+	// tailwind-scrollbar is loaded via `@plugin "tailwind-scrollbar"` in styles/globals.css (Tailwind v4 way)
+	plugins: [],
 };

@@ -1,11 +1,13 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
+import Image from 'next/image';
+import { useTheme } from 'next-themes';
 import CountUp from 'react-countup';
 import { BiCodeAlt } from 'react-icons/bi';
 import { AiOutlineBug } from 'react-icons/ai';
-import { UserCircle, TerminalSquare } from 'lucide-react';
+import { BadgeCheck, Briefcase, Code2, TerminalSquare, Trophy } from 'lucide-react';
 import {
-	SiCss3,
+	SiCss,
 	SiDocker,
 	SiExpress,
 	SiFirebase,
@@ -25,23 +27,25 @@ import {
 
 import Avatar from '../../components/Avatar';
 import Circles from '../../components/Circles';
+import { useMounted } from '../../lib/useMounted';
 import { fadeIn } from '../../variants';
 
 // data
 export const aboutData = [
 	{
 		title: 'skills',
+		icon: Code2,
 		info: [
 			{
 				title: 'Languages',
 				icons: [SiJavascript, SiTypescript, SiPython],
 			},
 			{
-				title: 'Frontend Development',
-				icons: [SiHtml5, SiCss3, SiTailwindcss, SiReact, SiNextdotjs],
+				title: 'Frontend Engineering',
+				icons: [SiHtml5, SiCss, SiTailwindcss, SiReact, SiNextdotjs],
 			},
 			{
-				title: 'Backend Development',
+				title: 'Backend Engineering',
 				icons: [SiNodedotjs, SiExpress, SiMongodb],
 			},
 			{
@@ -56,10 +60,12 @@ export const aboutData = [
 	},
 	{
 		title: 'Achievements',
+		icon: Trophy,
 		info: [{ title: 'Completed multiple real-world projects' }, { title: 'Built full-stack applications independently' }, { title: 'Contributed to open-source projects' }],
 	},
 	{
 		title: 'Experience',
+		icon: Briefcase,
 		info: [
 			{ title: 'Personal & open-source projects' },
 			{ title: 'Practice-based development using real-world scenarios' },
@@ -68,15 +74,21 @@ export const aboutData = [
 	},
 	{
 		title: 'Credentials',
-		info: [{ title: 'Full-Stack Web Developer' }, { title: 'Strong foundation in React & Next.js' }, { title: 'Comfortable with REST APIs & Git workflow' }],
+		icon: BadgeCheck,
+		info: [{ title: 'Full-Stack Engineer' }, { title: 'Strong foundation in React & Next.js' }, { title: 'Comfortable with REST APIs & Git workflow' }],
 	},
 ];
 
 const About = () => {
 	const [index, setIndex] = useState(0);
+	const { resolvedTheme } = useTheme();
+	const mounted = useMounted();
+	// Match the homepage: suit photo in light mode, casual photo in dark mode
+	const mobileAvatarSrc = mounted && resolvedTheme === 'light' ? '/avatar-white.png' : '/avatar.png';
+	const ActiveTabIcon = aboutData[index].icon;
 
 	return (
-		<div className="min-h-screen bg-lightPrimary dark:bg-primary/30 py-32 flex items-center transition-colors duration-300 relative overflow-x-hidden">
+		<div className="min-h-screen bg-lightPrimary dark:bg-primary/30 py-32 flex items-center transition-colors duration-300 relative overflow-x-clip">
 			<Circles />
 
 			{/* Ambient background glow */}
@@ -97,21 +109,30 @@ const About = () => {
 			<div className="container mx-auto relative z-20 flex flex-col items-center xl:flex-row gap-x-12 mt-12 xl:mt-0">
 				{/* text column */}
 				<div className="flex-1 flex flex-col justify-center text-center xl:text-left mb-12 xl:mb-0">
+					{/* avatar (mobile & tablet) */}
+					<motion.div variants={fadeIn('up', 0.2)} initial="hidden" animate="show" exit="hidden" className="mb-8 flex justify-center xl:hidden">
+						<div className="relative">
+							<div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-sky-400/40 to-blue-500/40 blur-lg dark:from-red-400/40 dark:to-orange-500/40" aria-hidden />
+							<div className="relative rounded-full bg-gradient-to-tr from-sky-400 via-blue-500 to-sky-400 p-[3px] dark:from-red-400 dark:via-orange-500 dark:to-red-400">
+								<Image src={mobileAvatarSrc} alt="Omar Faruk Sarkar, Full-Stack Engineer" width={320} height={320} priority className="h-36 w-36 rounded-full object-cover object-top sm:h-44 sm:w-44" />
+							</div>
+						</div>
+					</motion.div>
+
 					<motion.div
 						variants={fadeIn('right', 0.2)}
 						initial="hidden"
 						animate="show"
 						exit="hidden"
-						className="inline-flex items-center justify-center xl:justify-start gap-2 mb-6"
+						className="mb-6 inline-flex items-center justify-center gap-2.5 self-center rounded-full border border-black/10 bg-white/60 py-1.5 pl-1.5 pr-4 shadow-sm backdrop-blur dark:border-white/15 dark:bg-white/5 xl:self-start"
 					>
-						<span className="w-8 h-[2px] bg-sky-500 dark:bg-red-500 rounded-full" />
-						<span className="text-sky-500 dark:text-red-500 font-medium tracking-wider uppercase text-sm flex items-center gap-2">
-							<TerminalSquare className="w-4 h-4" />
-							About Me
+						<span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-tr from-sky-500 to-blue-600 text-white dark:from-red-500 dark:to-orange-500">
+							<TerminalSquare className="h-4 w-4" aria-hidden />
 						</span>
+						<span className="text-sm font-medium tracking-wide text-slate-600 dark:text-gray-200">About Me</span>
 					</motion.div>
 
-					<motion.h2
+					<motion.h1
 						variants={fadeIn('right', 0.3)}
 						initial="hidden"
 						animate="show"
@@ -120,7 +141,7 @@ const About = () => {
 					>
 						Captivating <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-500 dark:from-red-400 dark:to-orange-500">stories</span>{' '}
 						birth magnificent designs.
-					</motion.h2>
+					</motion.h1>
 
 					<motion.p
 						variants={fadeIn('right', 0.4)}
@@ -128,7 +149,7 @@ const About = () => {
 						animate="show"
 						className="text-slate-600 dark:text-gray-300/80 leading-relaxed font-light text-lg max-w-[500px] mx-auto xl:mx-0 mb-8 px-2 xl:px-0"
 					>
-						I’m a passionate Full-Stack Web Developer focused on building responsive, scalable, and user-friendly web applications using modern technologies. I enjoy
+						I’m Omar Faruk Sarkar, a passionate Full-Stack Engineer focused on building responsive, scalable, and user-friendly web applications using modern technologies. I enjoy
 						solving real-world problems and continuously improving my skills through hands-on projects.
 					</motion.p>
 
@@ -181,32 +202,30 @@ const About = () => {
 				{/* info column glass card */}
 				<motion.div variants={fadeIn('left', 0.4)} initial="hidden" animate="show" exit="hidden" className="flex flex-col w-full xl:max-w-[48%] h-auto min-h-[480px]">
 					{/* Tabs */}
-					<div className="flex flex-wrap gap-3 xl:gap-4 mx-auto xl:mx-0 mb-8 justify-center xl:justify-start">
-						{aboutData.map((item, itemI) => (
-							<button
-								key={itemI}
-								onClick={() => setIndex(itemI)}
-								className={`relative px-5 py-2.5 rounded-xl capitalize font-medium transition-all duration-300 overflow-hidden ${
-									index === itemI
-										? 'text-sky-600 dark:text-white bg-sky-500/10 dark:bg-red-500/20 border border-sky-400/50 dark:border-red-500/50 shadow-[0_0_15px_rgba(14,165,233,0.1)] dark:shadow-[0_0_15px_rgba(239,68,68,0.2)]'
-										: 'text-slate-600 dark:text-gray-400 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 hover:bg-black/10 hover:dark:bg-white/10 hover:text-slate-900 dark:hover:text-white'
-								}`}
-							>
-								{item.title}
-								{index === itemI && (
-									<motion.div
-										layoutId="activeTab"
-										className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 to-blue-500 dark:from-red-500 dark:to-orange-500"
-									/>
-								)}
-							</button>
-						))}
+					<div className="mb-8 flex justify-center xl:justify-start">
+						<div className="inline-flex max-w-full flex-wrap justify-center gap-1 rounded-full border border-black/10 bg-white/60 p-1.5 shadow-lg shadow-black/5 backdrop-blur dark:border-white/10 dark:bg-white/[0.06] dark:shadow-black/20">
+							{aboutData.map((item, itemI) => (
+								<button
+									key={itemI}
+									onClick={() => setIndex(itemI)}
+									aria-pressed={index === itemI}
+									className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium capitalize transition-all duration-300 ${
+										index === itemI
+											? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md shadow-sky-500/30 dark:from-red-500 dark:to-orange-500 dark:shadow-red-500/30'
+											: 'text-slate-600 hover:bg-black/5 hover:text-slate-900 dark:text-gray-300 dark:hover:bg-white/10 dark:hover:text-white'
+									}`}
+								>
+									<item.icon className="h-4 w-4" aria-hidden />
+									{item.title}
+								</button>
+							))}
+						</div>
 					</div>
 
 					{/* Tab Content inside Frosted Glass Pane */}
 					<div className="relative p-6 sm:p-8 bg-white/5 dark:bg-[#131424]/40 backdrop-blur-md rounded-3xl border border-white/10 dark:border-white/5 shadow-2xl flex-1">
 						<div className="absolute top-0 right-0 p-4 opacity-10">
-							<UserCircle className="w-24 h-24 text-sky-400 dark:text-red-400" />
+							<ActiveTabIcon className="h-24 w-24 text-sky-400 dark:text-red-400" aria-hidden />
 						</div>
 
 						<AnimatePresence mode="wait">
@@ -221,7 +240,7 @@ const About = () => {
 								{aboutData[index].info.map((item, itemI) => (
 									<div
 										key={itemI}
-										className="group relative flex flex-col md:flex-row gap-y-2 md:gap-y-0 justify-between items-start md:items-center text-slate-700 dark:text-white/80 p-4 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 border border-transparent hover:border-black/10 dark:hover:border-white/10 transition-colors duration-300"
+										className="group relative flex flex-col md:flex-row gap-y-2 md:gap-y-0 justify-between items-start md:items-center text-slate-700 dark:text-white/80 p-4 rounded-xl hover:translate-x-1 hover:bg-black/5 dark:hover:bg-white/5 border border-transparent hover:border-black/10 dark:hover:border-white/10 transition-all duration-300"
 									>
 										{/* title & description */}
 										<div className="font-semibold text-slate-800 dark:text-gray-200 group-hover:text-sky-600 dark:group-hover:text-white transition-colors flex items-center gap-3">
@@ -229,15 +248,15 @@ const About = () => {
 											{item.title}
 										</div>
 
-										<div className="flex gap-x-4 items-center">
+										<div className="flex flex-wrap gap-2.5 items-center">
 											{/* icons */}
 											{item.icons?.map((Icon, iconI) => (
-												<div
+												<span
 													key={iconI}
-													className="text-2xl text-gray-400 group-hover:text-sky-400 dark:group-hover:text-red-400 transition-colors duration-300 transform group-hover:-translate-y-1"
+													className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/[0.04] text-xl text-gray-500 transition-all duration-300 group-hover:bg-sky-500/10 group-hover:text-sky-500 dark:bg-white/[0.06] dark:text-gray-300 dark:group-hover:bg-red-500/15 dark:group-hover:text-red-400"
 												>
-													<Icon />
-												</div>
+													<Icon aria-hidden />
+												</span>
 											))}
 										</div>
 									</div>

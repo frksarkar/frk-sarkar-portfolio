@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { FaQuoteLeft } from 'react-icons/fa';
-import { Navigation, Pagination } from 'swiper';
+import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import 'swiper/css';
@@ -36,10 +36,10 @@ const TestimonialSlider = () => {
 				clickable: true,
 			}}
 			modules={[Navigation, Pagination]}
-			className="h-[400px]"
+			className="pb-12"
 		>
 			{testimonialData.map((person, i) => (
-				<SwiperSlide key={i}>
+				<SwiperSlide key={i} className="pb-14">
 					<div className="flex flex-col items-center md:flex-row gap-x-8 h-full px-16">
 						{/* avatar, name, position */}
 						<div className="w-full max-w-[300px] flex flex-col xl:justify-center items-center relative mx-auto xl:mx-0">

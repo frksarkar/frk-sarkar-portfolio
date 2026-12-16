@@ -1,7 +1,6 @@
-import { Layout, MonitorSmartphone, Code2, Database, Rocket } from 'lucide-react';
-import { FreeMode, Pagination } from 'swiper';
+import { ArrowUpRight, Bot, Building2, Cloud, Layout, Rocket, Server } from 'lucide-react';
+import { FreeMode, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { ArrowUpRight } from 'lucide-react';
 
 import 'swiper/css';
 import 'swiper/css/free-mode';
@@ -9,24 +8,29 @@ import 'swiper/css/pagination';
 
 const serviceData = [
 	{
+		Icon: Bot,
+		title: 'AI Automation',
+		description: 'AI chatbots, smart workflows, and integrations that cut manual work and speed up operations.',
+	},
+	{
+		Icon: Cloud,
+		title: 'Cloud Solutions',
+		description: 'Cloud deployment and scaling — secure, fast, and reliable infrastructure for your applications.',
+	},
+	{
+		Icon: Building2,
+		title: 'Enterprise Applications',
+		description: 'Enterprise-grade apps with secure auth, role-based dashboards, and scalable architecture.',
+	},
+	{
 		Icon: Layout,
-		title: 'UI/UX & Frontend',
-		description: 'Responsive, pixel-perfect interfaces built with React, TypeScript and Tailwind CSS.',
+		title: 'Frontend Development',
+		description: 'Responsive, pixel-perfect interfaces built with React, Next.js, TypeScript and Tailwind CSS.',
 	},
 	{
-		Icon: MonitorSmartphone,
-		title: 'Next.js Applications',
-		description: 'Building dynamic, SEO-friendly, and blazing-fast web apps using Next.js 14.',
-	},
-	{
-		Icon: Code2,
-		title: 'API Development',
-		description: 'Creating secure, well-documented, and scalable REST APIs using Node.js & Express.',
-	},
-	{
-		Icon: Database,
-		title: 'Backend Systems',
-		description: 'Designing robust database architectures utilizing MongoDB and PostgreSQL.',
+		Icon: Server,
+		title: 'Backend & APIs',
+		description: 'Secure REST APIs and backend systems with Node.js, Express, MongoDB and PostgreSQL.',
 	},
 	{
 		Icon: Rocket,
@@ -54,21 +58,27 @@ const ServiceSlider = () => {
 			}}
 			pagination={{
 				clickable: true,
+				dynamicBullets: true,
 			}}
 			modules={[FreeMode, Pagination]}
 			freeMode
-			className="h-[340px] sm:h-[380px]"
+			className="h-[340px] sm:h-[400px]"
 		>
 			{serviceData.map((item, i) => (
 				<SwiperSlide key={i} className="pt-4 pb-12">
-					<div className="relative h-full bg-slate-50/50 dark:bg-black/40 backdrop-blur-sm border border-slate-200 dark:border-white/5 hover:border-sky-500/30 dark:hover:border-red-500/30 rounded-2xl p-6 sm:p-8 flex flex-col gap-y-4 group cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(14,165,233,0.15)] dark:hover:shadow-[0_10px_30px_rgba(239,68,68,0.15)] overflow-hidden">
+					<div className="relative h-full overflow-hidden rounded-3xl border border-black/5 bg-white/70 p-6 shadow-sm backdrop-blur transition-all duration-300 group flex flex-col gap-y-4 hover:-translate-y-2 hover:border-sky-500/30 hover:shadow-[0_16px_40px_rgba(14,165,233,0.18)] dark:border-white/10 dark:bg-white/[0.04] dark:hover:border-red-500/30 dark:hover:shadow-[0_16px_40px_rgba(239,68,68,0.18)] sm:p-8">
 						{/* Ambient Hover Glow */}
 						<div className="absolute -inset-full bg-gradient-to-tr from-transparent via-slate-200/50 dark:via-white/5 to-transparent group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none" />
 
+						{/* ghost number */}
+						<span className="pointer-events-none absolute bottom-3 right-5 select-none text-6xl font-extrabold leading-none text-black/[0.04] dark:text-white/[0.05]" aria-hidden>
+							{String(i + 1).padStart(2, '0')}
+						</span>
+
 						{/* Top section: Icon and Arrow */}
 						<div className="flex justify-between items-start mb-2">
-							<div className="p-3 bg-sky-500/10 dark:bg-red-500/10 rounded-xl text-sky-400 dark:text-red-400 group-hover:scale-110 transition-transform duration-300">
-								<item.Icon className="w-8 h-8" strokeWidth={1.5} />
+							<div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-tr from-sky-500/15 to-blue-500/15 text-sky-600 transition-transform duration-300 group-hover:rotate-3 group-hover:scale-110 dark:from-red-500/15 dark:to-orange-500/15 dark:text-red-400">
+								<item.Icon className="h-7 w-7" strokeWidth={1.5} />
 							</div>
 
 							<div className="w-10 h-10 rounded-full bg-slate-200/50 dark:bg-white/5 flex items-center justify-center -translate-y-2 translate-x-2 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300 group-hover:bg-sky-500/20 dark:group-hover:bg-red-500/20">

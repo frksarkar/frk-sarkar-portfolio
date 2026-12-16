@@ -1,29 +1,30 @@
 import { useCallback } from 'react';
-import { Particles } from 'react-tsparticles';
-import { loadFull } from 'tsparticles';
+import Particles, { ParticlesProvider } from '@tsparticles/react';
+import { loadSlim } from '@tsparticles/slim';
+import type { Engine } from '@tsparticles/engine';
 import { useTheme } from 'next-themes';
 
 const ParticlesContainer = () => {
 	const { resolvedTheme } = useTheme();
 
-	// Use darker colors for light theme so particles are visible on white background
-	const particleColor = resolvedTheme === 'light' ? '#0ea5e9' : '#e68e2e'; // Sky blue for light, Orange for dark
-	const linkColor = resolvedTheme === 'light' ? '#38bdf8' : '#f5d393';
+	// Per-particle palette (darker shades for light theme so particles are visible on white background).
+	// Each particle randomly takes one color from the palette.
+	const particleColors =
+		resolvedTheme === 'light'
+			? ['#0284c7', '#6366f1', '#059669', '#d97706', '#e11d48', '#7c3aed']
+			: ['#38bdf8', '#f87171', '#fbbf24', '#34d399', '#c084fc', '#fb923c'];
 
-	// init
-	const particlesInit = useCallback(async (engine: any) => {
-		await loadFull(engine);
+	// init (registers the slim bundle features with the particles engine)
+	const particlesInit = useCallback(async (engine: Engine) => {
+		await loadSlim(engine);
 	}, []);
 
-	const particlesLoaded = useCallback(async () => {}, []);
-
 	return (
-		<Particles
-			className="w-full h-full absolute translate-z-0"
-			id="tsparticles"
-			init={particlesInit}
-			loaded={particlesLoaded}
-			options={{
+		<ParticlesProvider init={particlesInit}>
+			<Particles
+				className="w-full h-full absolute translate-z-0"
+				id="tsparticles"
+				options={{
 				fullScreen: { enable: false },
 				background: {
 					color: {
@@ -54,14 +55,15 @@ const ParticlesContainer = () => {
 					},
 				},
 				particles: {
-					color: {
-						value: particleColor,
-					},
+					// v4 paint variants: each particle picks one paint entry by its id
+					paint: particleColors.map((value) => ({ fill: { color: { value }, enable: true, opacity: 1 } })),
 					links: {
-						color: linkColor,
+						// "mid" mixes the colors of the two connected particles,
+						// so every line gets its own unique color
+						color: 'mid',
 						distance: 150,
 						enable: true,
-						opacity: 0.5,
+						opacity: 0.65,
 						width: 1,
 					},
 					collisions: {
@@ -80,9 +82,8 @@ const ParticlesContainer = () => {
 					number: {
 						density: {
 							enable: true,
-							area: 1200,
 						},
-						value: 40,
+						value: 80,
 					},
 					opacity: {
 						value: 0.5,
@@ -97,9 +98,10 @@ const ParticlesContainer = () => {
 						},
 					},
 				},
-				detectRetina: true,
-			}}
-		/>
+					detectRetina: true,
+				}}
+			/>
+		</ParticlesProvider>
 	);
 };
 

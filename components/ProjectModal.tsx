@@ -1,10 +1,37 @@
 'use client';
 
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { X, ExternalLink, Github, Code2, CheckCircle2, Sparkles, Eye } from 'lucide-react';
+import { X, ExternalLink, Code2, CheckCircle2, Sparkles } from 'lucide-react';
+import { RiGithubLine } from 'react-icons/ri';
 import Image from 'next/image';
 
-export default function ProjectModal({ project, onClose }: { project: any; onClose: () => void }) {
+interface Project {
+	name: string;
+	shortDescription: string;
+	fullDescription: string;
+	image?: string;
+	techStack: string[];
+	liveUrl?: string;
+	githubUrl?: string;
+	features?: string[];
+}
+
+export default function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
+	// Close on Escape and lock body scroll while the modal is open
+	useEffect(() => {
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') onClose();
+		};
+		document.addEventListener('keydown', onKey);
+		const prevOverflow = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+		return () => {
+			document.removeEventListener('keydown', onKey);
+			document.body.style.overflow = prevOverflow;
+		};
+	}, [onClose]);
+
 	const getTechIcon = (tech: string) => {
 		const icons = {
 			React: '⚛️',
@@ -74,6 +101,7 @@ export default function ProjectModal({ project, onClose }: { project: any; onClo
 				{/* Close Button */}
 				<button
 					onClick={onClose}
+					aria-label="Close project details"
 					className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/60 dark:bg-black/40 backdrop-blur-md hover:bg-white/90 dark:hover:bg-white/20 transition-all duration-200 hover:rotate-90 border border-slate-200 dark:border-white/10 shadow-sm"
 				>
 					<X className="w-5 h-5 text-slate-800 dark:text-gray-200 hover:text-black dark:hover:text-white" />
@@ -97,7 +125,7 @@ export default function ProjectModal({ project, onClose }: { project: any; onClo
 								{project.name}
 								<Sparkles className="w-6 h-6 text-sky-400 dark:text-red-400 animate-pulse" />
 							</h2>
-							<p className="text-slate-100 dark:text-gray-300 text-lg">{project.shortDescription}</p>
+							<p className="text-slate-700 dark:text-gray-300 text-lg">{project.shortDescription}</p>
 						</motion.div>
 					</div>
 				</div>
@@ -205,7 +233,7 @@ export default function ProjectModal({ project, onClose }: { project: any; onClo
 								rel="noopener noreferrer"
 								className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-[#1a1a2e] dark:hover:bg-[#2a2a3e] text-slate-800 dark:text-white rounded-xl font-medium transition-all duration-200 hover:-translate-y-1 border border-slate-300 dark:border-red-500/30 shadow-sm dark:shadow-lg"
 							>
-								<Github className="w-5 h-5" />
+								<RiGithubLine className="w-5 h-5" />
 								<span>Source Code</span>
 							</a>
 						)}

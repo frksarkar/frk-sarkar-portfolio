@@ -1,0 +1,33 @@
+{
+	"name": "Omar Faruk Sarkar | Full-Stack Engineer",
+	"short_name": "frk-sarkar",
+	"description": "Omar Faruk Sarkar is a Full-Stack Engineer building modern, responsive and user-focused web applications with React, Next.js and Node.js.",
+	"id": "/",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait-primary",
+	"lang": "en",
+	"background_color": "#131424",
+	"theme_color": "#131424",
+	"icons": [
+		{
+			"src": "/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any"
+		},
+		{
+			"src": "/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

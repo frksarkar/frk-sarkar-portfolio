@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { BsArrowRight } from 'react-icons/bs';
-import { Pagination } from 'swiper';
+import { Pagination } from 'swiper/modules';
 import React, { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Loader2 } from 'lucide-react';
@@ -41,16 +41,16 @@ const workSlides = {
 				},
 				{
 					id: 3,
-					name: 'Twitter Clone',
-					path: '/twitter-clone-new.png',
-					shortDescription: 'Full-stack Social Media Application',
+					name: 'GoGreen.bd',
+					path: '/gogreen.jpg',
+					shortDescription: 'Multi-Vendor Organic E-commerce Marketplace',
 					fullDescription:
-						'A full-stack Twitter clone application built with Node.js, Express, and React.js. Features secure user authentication, MongoDB integration, real-time messaging with Socket.io, file uploads, and a responsive Tailwind CSS interface.',
-					techStack: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.io', 'Tailwind'],
-					liveUrl: '',
-					githubUrl: 'https://github.com/frksarkar/twitter-clone',
-					image: '/twitter-clone-new.png',
-					features: ['Real-Time Messaging (Socket.io)', 'User Authentication (bcrypt)', 'File Uploads (Multer)', 'State Management (Zustand)'],
+						'GoGreen.bd is a modern multi-vendor e-commerce marketplace built with Next.js, offering authentic organic products and everyday quality essentials for a healthier lifestyle across Bangladesh. It features product search by category, cart & wishlist, dedicated vendor onboarding, order tracking, curated deals, and a bilingual English/Bangla interface.',
+					techStack: ['Next.js', 'React'],
+					liveUrl: 'https://gogreen.bd',
+					githubUrl: '',
+					image: '/gogreen.jpg',
+					features: ['Multi-Vendor Marketplace', 'Product Search & Categories', 'Cart & Wishlist', 'Vendor Onboarding & Order Tracking', 'English / Bangla Bilingual UI'],
 				},
 				{
 					id: 4,
@@ -90,17 +90,22 @@ const WorkSlider = ({ handleCardClick }) => {
 				clickable: true,
 			}}
 			modules={[Pagination]}
-			className="h-[800px] sm:h-[480px]"
+			className="pb-12"
 		>
 			{workSlides.slides.map((slide, i) => (
 				<SwiperSlide key={i}>
 					<div className="grid grid-cols-1 sm:grid-cols-2 grid-rows-4 sm:grid-rows-2 gap-4">
 						{slide.images.map((image, imageI) => (
 							<React.Fragment key={imageI}>
-								<div className="relative rounded-lg overflow-hidden flex items-center justify-center group w-full aspect-[4/3] sm:aspect-video" key={imageI}>
+								<div className="relative rounded-2xl overflow-hidden flex items-center justify-center group w-full aspect-[4/3] sm:aspect-video shadow-md shadow-black/5 ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-xl hover:shadow-black/10 dark:ring-white/10 dark:hover:shadow-black/40" key={imageI}>
 									<div className="relative overflow-hidden w-full h-full flex items-center justify-center group">
 										{/* image */}
-										<Image src={image.path} alt={image.name} width={500} height={300} className="object-cover w-full h-full" />
+										<Image src={image.path} alt={image.name} width={500} height={300} className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" />
+
+										{/* project name chip */}
+										<div className="absolute bottom-3 left-3 z-10 rounded-full bg-black/45 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+											{image.name}
+										</div>
 
 										{/* overlay gradient */}
 										<div
