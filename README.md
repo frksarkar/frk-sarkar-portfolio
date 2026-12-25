@@ -1,109 +1,137 @@
-# 🚀 Omar Faruk Sarkar | Full-Stack Engineer Portfolio
+# Omar Faruk Sarkar — Full-Stack Engineer Portfolio
 
-Welcome to the repository of my personal portfolio website! This project is a modern, interactive, and highly responsive web application designed to showcase my skills, experience, and the latest projects I've built as a Full-Stack Engineer.
+Personal portfolio website of **Omar Faruk Sarkar**, built to showcase my projects, skills and experience as a Full-Stack Engineer.
 
-### Live Previews
+[![Live Site](https://img.shields.io/badge/Live-frksarkar.com-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://www.frksarkar.com)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
+
+## Live Demo
+
+**https://www.frksarkar.com**
+
+## Preview
+
 <p align="center">
-  <img src="./public/readme-home.png" alt="Home Page Preview" width="48%">
+  <img src="./public/readme-home.png" alt="Portfolio home page preview" width="48%">
   &nbsp;
-  <img src="./public/readme-work.png" alt="Work Page Preview" width="48%">
+  <img src="./public/readme-work.png" alt="Portfolio work page preview" width="48%">
 </p>
 
-## 🌐 Live Demo
-Check out the live website here: [**frk-sarkar.vercel.app**](https://frk-sarkar.vercel.app/)
+## Features
 
----
+- **Dark / light theme** — seamless theme switching powered by `next-themes`, with the user's preference persisted between visits.
+- **Multi-page experience** — Home, About, Services, Work, Testimonials, Contact and a coming-soon page, built with the Next.js Pages Router.
+- **Fluid motion** — page transitions, reveal animations and reusable motion presets powered by Framer Motion (`variants.ts`).
+- **Immersive backgrounds** — theme-aware particle effects using `tsParticles`, plus animated gradient and SVG backgrounds.
+- **Project showcase** — interactive work slider, project cards and case-study modals, alongside service, testimonial and counter sections.
+- **CV preview & download** — visitors can preview the CV in an in-browser PDF viewer or download it directly.
+- **Responsive by design** — mobile-first layouts that adapt cleanly across desktop, tablet and mobile screens.
+- **SEO & social sharing** — per-page metadata, canonical URLs, Open Graph and Twitter Cards, JSON-LD structured data, dynamic `sitemap.xml` and `robots.txt`.
+- **PWA-ready** — web app manifest, 192/512 icons and an Apple touch icon.
 
-## ✨ Key Features
-- **🌓 Dark/Light Mode Seamless Toggle:** Fully fledged integrated styling powered by `next-themes` and Tailwind CSS. User preferences are persistently stored.
-- **⚡ Supercharged by Next.js 16 & React 19:** Utilizing the absolute latest and greatest technologies for blazing-fast SSR/SSG rendering and modern component structuring.
-- **🎨 Fluid Animations:** Beautiful, non-intrusive page transitions, text fading, and entry motion graphics powered by `framer-motion`.
-- **✨ Immersive Backgrounds:** Deeply customizable dynamic particle effects using `tsparticles` responding intelligently to the selected theme.
-- **📱 Fully Responsive Design:** Carefully crafted UI using a Mobile-first Tailwind approach to guarantee an exceptional experience across devices (Desktop, Tablet, Mobile).
-- **🛠 Code Architecture:** Clean codebase organized perfectly in components (`/components`), pages (`/pages`), and variants (`/variants`).
-- **🔗 Intelligent Routing:** Built-in automatic route-state transitions and handling via Next Router.
+## Tech Stack
 
----
+| Layer         | Technologies                                                                                   |
+| ------------- | ---------------------------------------------------------------------------------------------- |
+| **Framework** | [Next.js 16](https://nextjs.org) (Pages Router), [React 19](https://react.dev)                 |
+| **Language**  | TypeScript 6                                                                                   |
+| **Styling**   | Tailwind CSS 4 (`@tailwindcss/postcss`), `tailwind-scrollbar`, custom CSS                      |
+| **Animation** | [Framer Motion](https://motion.dev), [tsParticles](https://particles.js.org), Swiper           |
+| **UI & Icons**| React Icons, Lucide React, `next-themes`, `react-countup`                                      |
+| **SEO**       | Central metadata config in `lib/seo.ts`, JSON-LD, dynamic sitemap and robots routes            |
+| **Tooling**   | ESLint, PostCSS, npm / pnpm                                                                    |
 
-## 💻 Tech Stack
-| Category         | Technologies Used                                                              |
-| ---------------- | ------------------------------------------------------------------------------ |
-| **Framework**    | [Next.js v16](https://nextjs.org), [React v19](https://react.dev)              |
-| **Styling**      | [Tailwind CSS v3](https://tailwindcss.com)                                     |
-| **Animations**   | [Framer Motion](https://wwwramer.com/motion), [tsparticles](https://particles.js.org) |
-| **Icons & SVG**  | [React Icons](https://react-icons.github.io/react-icons/), [Lucide React](https://lucide.dev) |
-| **Language**     | TypeScript (with JS fallbacks)                                                 |
-| **Packages**     | `swiper`, `react-countup`, `next-themes`, `tailwind-scrollbar`                 |
+## Project Structure
 
----
-
-## 📂 Project Structure
-
-```bash
+```text
 frk-sarkar-portfolio/
-├── components/         # Reusable UI components (Nav, Header, Layout, ProjectModal, Sliders)
-├── pages/              # Next.js App routing (Home, About, Services, Work, Contact, _app, _document)
-├── public/             # Static Assets (Images, Icons, SVGs)
-├── styles/             # Global CSS & Tailwind configuration
-├── variants/           # Framer motion preset animation configurations
-├── package.json        # Dependencies & Scripts
-├── tailwind.config.js  # Custom Tailwind theme setup (colors, fonts, screens)
-└── README.md           # You are here!
+├── components/          # Reusable UI (Nav, Header, Layout, sliders, project modal, CV viewer, SEO)
+├── lib/                 # SEO configuration and shared hooks
+├── pages/               # Next.js Pages Router routes (Home, About, Services, Work, Contact, ...)
+│   ├── sitemap.xml.tsx  # Dynamically generated sitemap
+│   └── robots.txt.tsx   # Dynamically generated robots.txt
+├── public/              # Images, icons, CV PDF, manifest, Open Graph image
+├── styles/              # Global CSS and Tailwind layers
+├── variants.ts          # Reusable Framer Motion variants
+├── next.config.js       # Next.js configuration (image formats, strict mode)
+├── postcss.config.js    # Tailwind CSS PostCSS plugin
+├── tailwind.config.js   # Theme tokens (colors, fonts, breakpoints, animations)
+└── package.json
 ```
 
----
+## Getting Started
 
-## 🚀 Getting Started
+### Prerequisites
 
-To run this project locally, follow these steps:
+- Node.js 20.9 or newer
+- npm (or pnpm)
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://github.com/frksarkar/frk-sarkar-portfolio.git
 cd frk-sarkar-portfolio
 ```
 
 ### 2. Install dependencies
-Ensure you have `Node.js` installed.
+
 ```bash
 npm install
-# or
-yarn install
 ```
 
-### 3. Run the Development Server
+### 3. Configure the site URL (optional)
+
+The production origin is used for canonical URLs, Open Graph tags, JSON-LD, the sitemap and `robots.txt`. Create `.env.local` to override it:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://www.frksarkar.com
+```
+
+### 4. Run the development server
+
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
----
+### 5. Build for production
 
-## 👨‍💻 About Me
-I am Omar Faruk Sarkar, a passionate Full-Stack Engineer dedicated to building modern, responsive, and robust web applications. I love solving complex problems, writing clean code, and working on impactful products using cutting-edge technologies.
+```bash
+npm run build
+npm start
+```
 
-### Connect with me:
-- **Facebook:** [@frksarkar](https://www.facebook.com/frksarkar)
+## Available Scripts
+
+| Command         | Description                       |
+| --------------- | --------------------------------- |
+| `npm run dev`   | Start the development server      |
+| `npm run build` | Create a production build         |
+| `npm start`     | Serve the production build        |
+| `npm run lint`  | Run ESLint across the project     |
+
+## SEO & Social Sharing
+
+- Per-page metadata is configured centrally in [`lib/seo.ts`](./lib/seo.ts) and rendered by [`components/Seo.tsx`](./components/Seo.tsx).
+- Canonical URLs, robots directives and Open Graph / Twitter Cards use a branded share image (`public/og-image.jpg`, 1200×630).
+- JSON-LD structured data describes `Person`, `WebSite`, `WebPage` and `BreadcrumbList` entities for Omar Faruk Sarkar, Full-Stack Engineer.
+- `sitemap.xml` and `robots.txt` are generated dynamically from the SEO route list.
+- Set `NEXT_PUBLIC_SITE_URL` to your production domain so every canonical link, share card and structured-data entry follows automatically.
+
+## Connect
+
+- **Website:** [frksarkar.com](https://www.frksarkar.com)
+- **GitHub:** [@frksarkar](https://github.com/frksarkar)
 - **LinkedIn:** [frk-sarkar](https://www.linkedin.com/in/frk-sarkar/)
 - **X (Twitter):** [@frk_sarkar](https://x.com/frk_sarkar)
-- **Github:** [@frksarkar](https://github.com/frksarkar)
+- **Facebook:** [@frksarkar](https://www.facebook.com/frksarkar)
 - **Email:** [frksarkar1@gmail.com](mailto:frksarkar1@gmail.com)
 
----
+## License
 
-## 🔍 SEO & Social Sharing
-The site is fully SEO-ready out of the box:
-- **Per-page metadata** — unique title & description for every route, configured centrally in [`lib/seo.ts`](./lib/seo.ts) and rendered by [`components/Seo.tsx`](./components/Seo.tsx).
-- **Canonical URLs, robots directives & Open Graph / Twitter Cards** with a branded share image (`public/og-image.jpg`, 1200×630).
-- **Structured data (JSON-LD)** — `Person`, `WebSite`, `WebPage` and `BreadcrumbList` schema describing Omar Faruk Sarkar, Full-Stack Engineer.
-- **Dynamic `sitemap.xml` & `robots.txt`** generated at `/sitemap.xml` and `/robots.txt` (`pages/sitemap.xml.tsx`, `pages/robots.txt.tsx`).
-- **PWA manifest** (`public/manifest.webmanifest`) with 192/512 icons and an Apple touch icon, plus semantic HTML (`lang="en"`, one `<h1>` per page, descriptive alt text).
-- **Custom domain?** Set `NEXT_PUBLIC_SITE_URL=https://your-domain.com` — canonical URLs, OG tags, JSON-LD, the sitemap and robots.txt all follow automatically.
-
----
-
-## 📝 License
-This project is [MIT](https://choosealicense.com/licenses/mit/) licensed. Feel free to use it, learn from it, or fork it as a base for your own personal portfolio!
+This project is licensed under the [MIT License](LICENSE).
